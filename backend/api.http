@@ -1,0 +1,53 @@
+// Variavel do token de autenticação (substitua pelo token obtido após o login)
+@token = <TOKEN>
+
+### Cadastro de usuário
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+  "email": "fernando.moro@pucpr.edu.br",
+  "name": "Fernando Moro",
+  "password": "123456"
+}
+
+### Login de usuário
+# Copie o token retornado do login para usar nas próximas requisições
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+  "email": "fernando.moro@pucpr.edu.br",
+  "password": "123456"
+}
+
+### Obter usuário autenticado ME
+GET http://localhost:3000/auth/me
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Criar favorito (autenticado)
+POST http://localhost:3000/favorites
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Meu Lugar Favorito",
+  "address": "Rua Exemplo, 123"
+}
+
+### Buscar todos os favoritos do usuário autenticado
+GET http://localhost:3000/favorites
+Authorization: Bearer {{token}}
+
+### Deletar favorito por ID (autenticado)
+DELETE http://localhost:3000/favorites/1
+Authorization: Bearer {{token}}
+
+### Buscar pontos de coleta
+POST http://localhost:3000/search
+Content-Type: application/json
+
+{
+  "cep": "80620010"
+}
